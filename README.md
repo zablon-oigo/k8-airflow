@@ -9,6 +9,7 @@
 ![Persistent Storage](https://img.shields.io/badge/Persistent_Storage-PVC%20%7C%20PV-4CAF50)
 ![YAML](https://img.shields.io/badge/YAML-Manifests-CB171E?logo=yaml&logoColor=white)
 ![Build Status](https://github.com/zablon-oigo/k8-airflow/actions/workflows/ci.yaml/badge.svg)
+![Build Status](https://github.com/zablon-oigo/k8-airflow/actions/workflows/deploy.yaml/badge.svg)
 
 This project demonstrates how to deploy Apache Airflow on a multi-node Kubernetes cluster using Kind and Helm.
 
@@ -16,6 +17,9 @@ It uses a PersistentVolumeClaim (PVC) to manage DAG storage, allowing DAG files 
 
 
 ### Architecture
+
+<img width="741" height="426" alt="airflow excalidraw" src="https://github.com/user-attachments/assets/52b4255b-6eda-4ce0-9144-759135bcfec8" />
+
 
 #### 1. Prerequisites
 
