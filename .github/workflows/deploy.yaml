@@ -1,0 +1,81 @@
+---
+name: Deploy Airflow on Kubernetes
+
+'on':
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Airflow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Install Kind
+        run: |
+          go install sigs.k8s.io/kind@v0.29.0
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Check versions
+        run: |
+          docker --version
+          kind version
+          kubectl version --client
+          helm version
+          make --version
+
+      - name: Create Kind cluster
+        run: make cluster
+
+      - name: Create Airflow namespace
+        run: make namespace
+
+      - name: Add Airflow Helm repository
+        run: |
+          helm repo add apache-airflow https://airflow.apache.org
+          helm repo update
+
+      - name: Create DAG PVC
+        run: make pvc
+
+      - name: Deploy Airflow
+        run: make airflow
+
+      - name: Wait for Airflow pods
+        run: |
+          kubectl wait \
+            --for=condition=Ready \
+            pod \
+            -l component=dag-processor \
+            -n airflow \
+            --timeout=15m
+
+      - name: Copy DAG files
+        run: make dags
+
+      - name: Create Airflow service
+        run: make service
+
+      - name: Verify deployment
+        run: |
+          make status
+          kubectl get pods -n airflow
+          kubectl get pvc -n airflow
+          kubectl get svc -n airflow
+
+      - name: Cleanup Kubernetes resources
+        if: always()
+        run: make clean || true
