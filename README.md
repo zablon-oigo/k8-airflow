@@ -1,5 +1,15 @@
 # Deploying Apache Airflow on Kubernetes
 
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+[![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-Workflow%20Orchestration-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
+[![Helm](https://img.shields.io/badge/Helm-Package%20Manager-0F1689?logo=helm&logoColor=white)](https://helm.sh/)
+[![Kind](https://img.shields.io/badge/Kind-Local%20Kubernetes-326CE5?logo=kubernetes&logoColor=white)](https://kind.sigs.k8s.io/)
+[![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Make](https://img.shields.io/badge/Make-Automation-427819?logo=gnu&logoColor=white)](https://www.gnu.org/software/make/)
+![Persistent Storage](https://img.shields.io/badge/Persistent_Storage-PVC%20%7C%20PV-4CAF50)
+![YAML](https://img.shields.io/badge/YAML-Manifests-CB171E?logo=yaml&logoColor=white)
+![Build Status](https://github.com/zablon-oigo/k8-airflow/actions/workflows/ci.yaml/badge.svg)
+
 This project demonstrates how to deploy Apache Airflow on a multi-node Kubernetes cluster using Kind and Helm.
 
 It uses a PersistentVolumeClaim (PVC) to manage DAG storage, allowing DAG files to be shared across Airflow components. Airflow is configured through custom Helm values.
